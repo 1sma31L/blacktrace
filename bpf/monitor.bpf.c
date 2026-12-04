@@ -38,7 +38,8 @@ struct {
 } drops SEC(".maps");
 
 /* Events waiting for their syscall to return keyed by pid_tgid.
- * LRU so entries from threads that died mid syscall gets evicted never emitted */
+ * LRU so entries from threads that died mid syscall gets evicted never emitted
+ */
 struct {
   __uint(type, BPF_MAP_TYPE_LRU_HASH);
   __uint(max_entries, 4096);
@@ -276,7 +277,8 @@ int handle_connect(struct trace_event_raw_sys_enter *ctx) {
 
   return 0;
 }
-/* again im using exit hook to save the ret so i can know the return value and append errors in json */
+/* again im using exit hook to save the ret so i can know the return value and
+ * append errors in json */
 SEC("tp/syscalls/sys_exit_connect")
 int handle_connect_exit(struct trace_event_raw_sys_exit *ctx) {
   return finish_event(ctx->ret);
@@ -309,12 +311,11 @@ static __always_inline int file_op(__u32 type, __s32 dfd, const char *p1,
   return 0;
 }
 
-#define EXIT_HANDLER(name)                                                     
-  SEC("tp/syscalls/sys_exit_" #name)                                           
-  int exit_##name(struct trace_event_raw_sys_exit *ctx) {                      
-    return finish_event(ctx->ret);                                             
+#define EXIT_HANDLER(name)                                                     \
+  SEC("tp/syscalls/sys_exit_" #name)                                           \
+  int exit_##name(struct trace_event_raw_sys_exit *ctx) {                      \
+    return finish_event(ctx->ret);                                             \
   }
-
 SEC("tp/syscalls/sys_enter_unlinkat")
 int enter_unlinkat(struct trace_event_raw_sys_enter *ctx) {
   return file_op(EVT_FILE_DELETE, ctx->args[0], (void *)ctx->args[1], NULL,

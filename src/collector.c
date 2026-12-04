@@ -27,14 +27,13 @@ static int64_t clock_offset_ns; /* CLOCK_REALTIME - CLOCK_MONOTONIC */
 static void write_open_flags(FILE *file, uint32_t flags) {
   bool first = true;
 
-#define ADD_FLAG(flag)                                                         
-  do {                                                                         
-    if ((flags & (flag)) == (flag)) {                                          
-      fprintf(file, "%s%s", first ? "" : "|", #flag);                          
-      first = false;                                                           
-    }                                                                          
+#define ADD_FLAG(flag)                                                         \
+  do {                                                                         \
+    if ((flags & (flag)) == (flag)) {                                          \
+      fprintf(file, "%s%s", first ? "" : "|", #flag);                          \
+      first = false;                                                           \
+    }                                                                          \
   } while (0)
-
   switch (flags & O_ACCMODE) {
   case O_RDONLY:
     ADD_FLAG(O_RDONLY);
@@ -66,7 +65,8 @@ static void write_open_flags(FILE *file, uint32_t flags) {
 #undef ADD_FLAG
 }
 
-/* compute the monotonic realtime offset once so timestamps are stable making it rasy for the analyzer to get the correct timesatmps */
+/* compute the monotonic realtime offset once so timestamps are stable making it
+ * rasy for the analyzer to get the correct timesatmps */
 static void init_clock_offset(void) {
   struct timespec mono, real;
 
