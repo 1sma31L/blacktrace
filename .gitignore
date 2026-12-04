@@ -4,3 +4,4 @@ build/collector
 analyzer/__pycache__/
 reports/report.md
 .clang-format
+bpf/vmlinux.h
