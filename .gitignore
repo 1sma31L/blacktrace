@@ -1,0 +1,6 @@
+evidence/events.jsonl
+bpf/monitor.bpf.o
+build/collector
+analyzer/__pycache__/
+reports/report.md
+.clang-format
