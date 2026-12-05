@@ -174,3 +174,8 @@ blacktrace.py   command line entry point
 ## WHATS NEXT ?
 
 it was done in a very short amount of time so i will keep working on it more, focusing on the arm64, add more rule to avoid missing threats maybe add AI agents (cuz its the case for all IDSs nowadays), better `finidngs` representation maybe a TUI or a localhost web dashaboard.
+
+## License
+
+BLACKTRACE is licensed under the GNU General Public License v3.0 or later.
+See the [LICENSE](LICENSE) file for details.
